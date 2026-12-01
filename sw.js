@@ -1,6 +1,13 @@
-const C='mallorca-v2';
+const C='mallorca-v3', FOTOS='mallorca-fotos-v1';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','reservas.json'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+const IMGS=["https://commons.wikimedia.org/wiki/Special:FilePath/Paseo%20del%20Borne%20-%20Palma%20de%20Mallorca%2002.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Catedral%20de%20Santa%20Mar%C3%ADa%2C%20Palma%20de%20Mallorca%2C%20Espa%C3%B1a%2C%202022-10-06%2C%20DD%2001-03%20HDR.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Catedral%20de%20mallorca%20con%20vista%20interior.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Almudaina%20catedral.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/035%202015%2006%2002%20Castell%20de%20Bellver.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20platja%20Cala%20Major%20I.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Ensaimadas-Magaluf-Mallorca.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%B3ller%20Tranvia%20de%20S%C3%B3ller-4338.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Mallorca%20S%C3%B3ller%20town%20asv2023-04%20img4.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/View%20from%20Pla%C3%A7a%20de%20Santa%20Catarina%20in%20Port%20de%20S%C3%B3ller%2008.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Mallorca%20Palma%20Plaza%20Mayor%20asv2023-04.jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/078%20La%20muralla%2C%20l'Almudaina%20i%20la%20Catedral%20des%20del%20parc%20de%20la%20Mar%20(Palma).jpg?width=900","https://commons.wikimedia.org/wiki/Special:FilePath/Paseo%20del%20Borne%20-%20Palma%20de%20Mallorca%2003.jpg?width=900"];
+self.addEventListener('install',e=>{e.waitUntil(Promise.all([
+  caches.open(C).then(c=>c.addAll(FILES)),
+  caches.open(FOTOS).then(c=>Promise.all(IMGS.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{}))))
+]));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==FOTOS).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
+  if(u.origin!==location.origin){
+    if(e.request.destination==='image') e.respondWith(caches.open(FOTOS).then(c=>c.match(e.request.url).then(hit=>hit||fetch(e.request).then(r=>{c.put(e.request.url,r.clone());return r}))));
+    return}
   e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});

@@ -136,6 +136,20 @@ button{font:inherit;cursor:pointer}
 .seg button{border:0;background:transparent;color:var(--crema);padding:6px 12px;border-radius:8px;font-weight:600;font-size:13px}
 .seg button[aria-pressed="true"]{background:var(--crema);color:var(--negro)}
 
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px;padding:0 max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria:not(:has(figure:not([hidden]))){display:none}
+.foto{flex:0 0 86%;max-width:480px;scroll-snap-align:center;margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--negro);aspect-ratio:4/3}
+.foto:only-child{flex-basis:100%}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(20,7,8,.88));color:var(--crema);font-weight:600;font-size:14px;line-height:1.25}
+.foto figcaption small{display:block;font-weight:400;font-size:10px;opacity:.75;margin-top:3px}
+.intro{font-size:16px;line-height:1.55;margin:0 0 12px;max-width:65ch}
+.guia{background:var(--negro);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.guia summary{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--oro);cursor:pointer;list-style-position:inside}
+.guia ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.guia li::marker{color:var(--oro)}
+
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -316,6 +330,30 @@ const REFS={hostal:['Hostal Regina',[39.5755,2.6510]],catedral:['La Catedral',[3
 const PENDIENTES=['Horario de Es Berenar el sábado 5','Horario de Cafetería Correos el martes 8 (festivo)','Horario del bus 204 del lunes 7 en tib.org','Horario de Plaça de Sant Francesc y Banys Àrabs','Fechas 2026 de la Fira de Nadal','Descargar el mapa offline de Palma y Sóller en Google Maps','Guardar a mano el correo de la Catedral'];
 const MALETA=['DNI de los tres','Tarjetas de embarque en el móvil','Cargador y batería externa','Líquidos en bolsa (máx. 100 ml)','Ropa de abrigo para la noche','Calzado cómodo para andar','Algo de efectivo (Banys Àrabs)'];
 
+/* ---------- Guía y fotos de cada día (Wikimedia Commons) ---------- */
+const FOTO=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900';
+const GUIA=[
+ {intro:'El primer día es casi un trámite, pero de los que saben bien. Aterrizamos a las 20:20 y en media hora estamos en la Plaza de España, el gran cruce de caminos de Palma, donde empieza la calle peatonal de nuestro hostal. Dejamos las mochilas y cena sencilla a dos pasos de la cama.',
+  claves:['Pedir el código del hostal antes de volar: no tiene recepción.','Del aeropuerto al centro, media hora en taxi o bus.','Si apetece algo más de aquí que Taco Bell: Bar Micar, o Bocalto en la Plaza de Weyler, abierto hasta medianoche.','A dormir pronto, que mañana toca el plato fuerte.'],
+  fotos:[['Paseo del Borne - Palma de Mallorca 02.jpg','El Born con las luces de Navidad, a diez minutos del hostal','Javier Pérez Montes, CC BY-SA 4.0']]},
+ {intro:'Hoy es el día de la postal: todo el centro histórico a pie y con calma. Solo hay dos horas marcadas en rojo, la Catedral a las 10:30 y la comida a las 14:00. La Seu se levanta sobre la muralla mirando al mar, y dentro esperan el rosetón gótico, el baldaquino de Gaudí y la capilla de Miquel Barceló.',
+  claves:['Enseñar la reserva del correo en la puerta del Museo, en la Plaça de la Seu. Sin mochilas grandes: no hay taquillas.','La Almudaina está pared con pared con la Catedral: 8 € en taquilla y terrazas con vistas al puerto.','Celler Pagès es pequeño y se llena: cocina mallorquina de toda la vida desde 1956.','Al caer la tarde, el Born y la Plaza Mayor se llenan de luces y puestos navideños.','Al Hard Rock, andando por el paseo marítimo con la Catedral iluminada a la espalda.'],
+  fotos:[['Catedral de Santa María, Palma de Mallorca, España, 2022-10-06, DD 01-03 HDR.jpg','La Seu al atardecer desde el Parc de la Mar','Diego Delso, CC BY-SA 4.0'],['Catedral de mallorca con vista interior.jpg','El rosetón y la nave central de la Catedral','Andreamartineez, CC BY-SA 4.0'],['Almudaina catedral.jpg','El Palacio de la Almudaina junto a la Catedral','Antoni I. Alomar Canyelles, CC BY-SA 3.0']]},
+ {intro:'Hoy hay cumpleaños, así que el día está hecho a medida del homenajeado: vistas, mar, su hamburguesa favorita y merienda de las que se recuerdan. Bellver es un castillo gótico completamente redondo con toda la bahía a sus pies, y Cala Major, en diciembre, es casi para nosotros solos.',
+  claves:['Bellver es gratis los domingos. Subid en taxi: la cuesta es fuerte.','En Cala Major, paseo por la orilla y café en una terraza.','Atardecer en el Parc de la Mar hacia las 17:25: la piedra de la Catedral se vuelve naranja.','Ca\'n Joan de s\'Aigo, abierta desde 1700: ensaimada con chocolate a la taza. Hoy no se cena.'],
+  fotos:[['035 2015 06 02 Castell de Bellver.jpg','El patio circular del Castillo de Bellver','Friedrich Haag, CC BY-SA 4.0'],['Vista platja Cala Major I.jpg','La playa de Cala Major','Chixoy, CC BY-SA 4.0'],['Ensaimadas-Magaluf-Mallorca.jpg','Ensaimadas recién hechas','Rafax, CC BY-SA 4.0']]},
+ {intro:'Cambiamos la ciudad por la montaña. El bus 204 cruza la Serra de Tramuntana y en menos de una hora estamos en Sóller, un valle de naranjos que durante siglos comerció antes con Francia que con Palma. Todo gira alrededor de la plaza de la Constitución, con el tranvía de madera pasando entre las terrazas.',
+  claves:['Bus 204 a las 8:45 desde la estación intermodal, enfrente del hostal.','Fijaos en la fachada modernista de Sant Bartomeu, obra de un discípulo de Gaudí.','Probad algo de naranja: helado o zumo en Gelat Sóller, junto al mercado.','El Port de Sóller es opcional. Vuelta a Palma entre 17:30 y 18:30 para la cena en Sa Premsa.'],
+  fotos:[['Sóller Tranvia de Sóller-4338.jpg','El tranvía cruzando la plaza de Sóller','Isiwal, CC BY-SA 4.0'],['Mallorca Sóller town asv2023-04 img4.jpg','El tranvía entre las casas de Sóller','A. Savin, FAL'],['View from Plaça de Santa Catarina in Port de Sóller 08.jpg','La bahía del Port de Sóller','Kritzolina, CC BY-SA 4.0']]},
+ {intro:'El último día no tiene plan, y esa es precisamente la gracia. Es festivo y la ciudad se despierta tarde, y nosotros con ella: desayuno tranquilo, paseo sin rumbo hasta la Plaza Mayor, las últimas compras y alguna ensaimada para llevar a casa.',
+  claves:['Check-out antes de las 11:00. Las maletas, a la consigna del hostal o a la taquilla junto a la Plaza de España.','Al ser festivo, mirad en Google Maps qué abre antes de elegir dónde comer. Raimundo Burger abre los festivos.','Hacia las 16:15, al aeropuerto: el vuelo sale a las 19:15.'],
+  fotos:[['Mallorca Palma Plaza Mayor asv2023-04.jpg','La Plaza Mayor de Palma','A. Savin, FAL'],["078 La muralla, l'Almudaina i la Catedral des del parc de la Mar (Palma).jpg",'La muralla, la Almudaina y la Catedral desde el Parc de la Mar','Enric, CC BY-SA 4.0'],['Paseo del Borne - Palma de Mallorca 03.jpg','El Born iluminado','Javier Pérez Montes, CC BY-SA 4.0']]}
+];
+function guiaDia(i){const g=GUIA[i];if(!g)return '';
+  return `<div class="galeria" aria-label="Fotos del día">${g.fotos.map(([f,c,a])=>`<figure class="foto"><img loading="lazy" src="${FOTO(f)}" alt="${esc(c)}" onerror="this.closest('figure').hidden=true"><figcaption>${esc(c)}<small>Foto: ${esc(a)} · Wikimedia Commons</small></figcaption></figure>`).join('')}</div>
+  <p class="intro">${esc(g.intro)}</p>
+  <details class="guia" open><summary>Guía del día</summary><ul>${g.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`}
+
 /* ---------- Estado local ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('mlc-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mlc-'+k,JSON.stringify(v))}catch(e){}}};
 let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:LS.get('mapa','google'),abierta:null,
@@ -364,7 +402,7 @@ function vistaHoy(){
   const d=DIAS[st.dia], esHoy=d.id===now.fecha;
   let actual=-1; if(esHoy) d.items.forEach((it,i)=>{if(aMin(it.h)<=now.min) actual=i});
   let h=`<div class="dias" role="group" aria-label="Elegir día">${DIAS.map((x,i)=>`<button class="dia-btn" data-dia="${i}" aria-pressed="${i===st.dia}"><span class="s">${x.c}</span><span class="d">${x.n}</span></button>`).join('')}</div>
-  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>`;
+  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}`;
   if(idx<0 && st.dia===0 && now.fecha<DIAS[0].id) h+=`<div class="aviso">Todavía no estáis en Palma. Durante el viaje esta pantalla se abre sola en el día de hoy y marca lo que toca ahora.</div>`;
   h+=`<ol class="tl">${d.items.map((it,i)=>{
     const r=it.res?getRes(it.res):null;
