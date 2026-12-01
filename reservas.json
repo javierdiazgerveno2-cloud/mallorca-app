@@ -1,0 +1,100 @@
+[
+ {
+  "id": "vuelos",
+  "t": "Vuelos Air Europa",
+  "dia": "2026-12-04",
+  "h": "19:00",
+  "estado": "confirmada",
+  "det": "Ida 4/12 19:00 · vuelta 8/12 19:15"
+ },
+ {
+  "id": "parking",
+  "t": "Parking AENA P2",
+  "dia": "2026-12-04",
+  "h": "",
+  "estado": "confirmada",
+  "det": "Del 4 al 8 de diciembre"
+ },
+ {
+  "id": "codigo",
+  "t": "Código de acceso del hostal",
+  "dia": "2026-12-04",
+  "h": "21:15",
+  "estado": "pendiente",
+  "det": "Pedirlo antes de llegar",
+  "tel": "+34 871 71 69 21",
+  "mail": "holabrick@thebricks.es"
+ },
+ {
+  "id": "catedral",
+  "t": "Catedral + Museo de Arte Sacro",
+  "dia": "2026-12-05",
+  "h": "10:30",
+  "estado": "confirmada",
+  "det": "3 adultos, 33 €, sin audioguía. Reserva en el correo."
+ },
+ {
+  "id": "pages",
+  "t": "Celler Pagès",
+  "dia": "2026-12-05",
+  "h": "14:00",
+  "estado": "pendiente",
+  "det": "Mesa para 3, solo por teléfono",
+  "tel": "+34 971 726 036"
+ },
+ {
+  "id": "hardrock",
+  "t": "Hard Rock Café",
+  "dia": "2026-12-05",
+  "h": "21:30",
+  "estado": "confirmada",
+  "det": "Mesa para 3",
+  "tel": "971 28 18 72"
+ },
+ {
+  "id": "bugambilia",
+  "t": "Bugambilia Street",
+  "dia": "2026-12-06",
+  "h": "14:00",
+  "estado": "pendiente",
+  "det": "Comida del cumpleaños, solo por teléfono",
+  "tel": "+34 971 40 33 76"
+ },
+ {
+  "id": "ensaimada",
+  "t": "Ensaimada grande en Ca'n Joan de s'Aigo",
+  "dia": "2026-12-06",
+  "h": "18:30",
+  "estado": "pendiente",
+  "det": "Por decidir. Encargar con 2 días de antelación (antes del viernes 4).",
+  "tel": "+34 971 710 759"
+ },
+ {
+  "id": "caliu",
+  "t": "Caliu Parrilla Grill (Sóller)",
+  "dia": "2026-12-07",
+  "h": "14:00",
+  "estado": "pendiente",
+  "det": "Pedir patio. Probar también por WhatsApp.",
+  "tel": "+34 602 72 60 31"
+ },
+ {
+  "id": "sapremsa",
+  "t": "Celler Sa Premsa",
+  "dia": "2026-12-07",
+  "h": "21:30",
+  "estado": "confirmada",
+  "det": "3 adultos, reserva online del 16/11",
+  "tel": "971 72 35 29"
+ },
+ {
+  "id": "maletas",
+  "t": "Consigna de maletas",
+  "dia": "2026-12-08",
+  "h": "11:00",
+  "estado": "pendiente",
+  "det": "Confirmar con el hostal. Si no, taquilla Stow Your Bags (C/ Caputxins 11).",
+  "tel": "+34 871 71 69 21",
+  "mail": "holabrick@thebricks.es"
+ }
+]
