@@ -150,6 +150,16 @@ button{font:inherit;cursor:pointer}
 .guia ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:6px;font-size:14px}
 .guia li::marker{color:var(--oro)}
 
+.rutas{background:var(--negro);border-radius:14px;padding:12px 14px;margin:0 0 16px;display:grid;gap:14px}
+.rutas h3{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--oro);margin:0}
+.ruta-n{font-weight:700;font-size:16px}
+.ruta-p{font-size:13px;color:var(--rosa);margin:2px 0 8px}
+.tramos{margin-top:8px;font-size:14px}
+.tramos summary{cursor:pointer;font-weight:600;color:var(--rosa)}
+.tramos-l{display:grid;gap:6px;margin-top:8px}
+.tramo{display:block;background:rgba(251,237,227,.08);border-radius:10px;padding:8px 10px;text-decoration:none;font-weight:600;font-size:13px}
+.nota-apple{font-size:12px;color:var(--rosa);margin:8px 0 0}
+
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -354,6 +364,34 @@ function guiaDia(i){const g=GUIA[i];if(!g)return '';
   <p class="intro">${esc(g.intro)}</p>
   <details class="guia" open><summary>Guía del día</summary><ul>${g.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`}
 
+/* ---------- Rutas a pie con varias paradas ---------- */
+const HOSTAL='Hostal Regina, Carrer de Sant Miquel 77, Palma';
+const RUTAS=[
+ [],
+ [{n:'Casco antiguo a pie',stops:[HOSTAL,'Es Berenar, Carrer de Francesc de Borja Moll 6, Palma','Museu Catedral de Mallorca, Plaça de la Seu, Palma','Palau de l\'Almudaina, Palma','Celler Pagès, Carrer de Felip Bauzà, Palma','Parc de la Mar, Palma','Banys Àrabs, Palma','Plaça de Sant Francesc, Palma','Plaça Major, Palma','Hard Rock Cafe Palma, Passeig Marítim']}],
+ [{n:'De Cala Major a Bugambilia',stops:['Platja de Cala Major, Palma','Bugambilia Street, Carretera d\'Andratx 35, Palma']},
+  {n:'Atardecer, merienda y vuelta al hostal',stops:['Parc de la Mar, Palma','Ca\'n Joan de s\'Aigo, Carrer de Can Sanç, Palma',HOSTAL]}],
+ [{n:'Paseo por Sóller hasta Caliu',stops:['Plaça de la Constitució, Sóller','Església de Sant Bartomeu, Sóller','Mercat de Sóller','Caliu Parrilla Grill, Sóller']}],
+ [{n:'Desayuno, Plaza Mayor y hostal',stops:['Cafetería Correos, Palma','Plaça Major, Palma',HOSTAL]}]
+];
+const corto=s=>s.split(',')[0];
+function urlRuta(stops){
+  const e=encodeURIComponent, o=stops[0], d=stops[stops.length-1], w=stops.slice(1,-1);
+  return 'https://www.google.com/maps/dir/?api=1&origin='+e(o)+'&destination='+e(d)+(w.length?'&waypoints='+w.map(e).join('%7C'):'')+'&travelmode=walking';
+}
+function urlTramo(a,b){
+  const e=encodeURIComponent;
+  return st.mapa==='apple'?`https://maps.apple.com/?saddr=${e(a)}&daddr=${e(b)}&dirflg=w`:`https://www.google.com/maps/dir/?api=1&origin=${e(a)}&destination=${e(b)}&travelmode=walking`;
+}
+function rutasDia(i){const rs=RUTAS[i]||[];if(!rs.length)return '';
+  return `<section class="rutas" aria-label="Rutas a pie del día"><h3>Rutas a pie</h3>`+rs.map(r=>{
+    const tramos=r.stops.slice(0,-1).map((a,k)=>`<a class="tramo" href="${urlTramo(a,r.stops[k+1])}" target="_blank" rel="noopener">${esc(corto(a))} → ${esc(corto(r.stops[k+1]))}</a>`).join('');
+    const multi=st.mapa!=='apple'&&r.stops.length>2;
+    return `<div class="ruta"><div class="ruta-n">${esc(r.n)}</div><div class="ruta-p">${r.stops.map(s=>esc(corto(s))).join(' · ')}</div>
+      <div class="acciones">${multi?`<a class="btn" href="${urlRuta(r.stops)}" target="_blank" rel="noopener">${ICO_PIE}Abrir ruta completa</a>`:''}</div>
+      <details class="tramos"${multi?'':' open'}><summary>${multi?'Tramo a tramo':'Tramos'}</summary><div class="tramos-l">${tramos}</div></details>
+      ${st.mapa==='apple'&&r.stops.length>2?'<p class="nota-apple">Apple Maps no admite varias paradas en un enlace: usa los tramos de uno en uno, o cambia a Google Maps en Extras.</p>':''}</div>`}).join('')+`</section>`}
+
 /* ---------- Estado local ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('mlc-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mlc-'+k,JSON.stringify(v))}catch(e){}}};
 let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:LS.get('mapa','google'),abierta:null,
@@ -402,7 +440,7 @@ function vistaHoy(){
   const d=DIAS[st.dia], esHoy=d.id===now.fecha;
   let actual=-1; if(esHoy) d.items.forEach((it,i)=>{if(aMin(it.h)<=now.min) actual=i});
   let h=`<div class="dias" role="group" aria-label="Elegir día">${DIAS.map((x,i)=>`<button class="dia-btn" data-dia="${i}" aria-pressed="${i===st.dia}"><span class="s">${x.c}</span><span class="d">${x.n}</span></button>`).join('')}</div>
-  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}`;
+  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}${rutasDia(st.dia)}`;
   if(idx<0 && st.dia===0 && now.fecha<DIAS[0].id) h+=`<div class="aviso">Todavía no estáis en Palma. Durante el viaje esta pantalla se abre sola en el día de hoy y marca lo que toca ahora.</div>`;
   h+=`<ol class="tl">${d.items.map((it,i)=>{
     const r=it.res?getRes(it.res):null;
