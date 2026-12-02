@@ -167,6 +167,14 @@ button{font:inherit;cursor:pointer}
 .notas input,.notas textarea{font:inherit;font-weight:400;border:1.5px solid var(--negro);border-radius:10px;padding:8px 10px;background:#fff;color:var(--negro);width:100%}
 .notas textarea{min-height:90px;resize:vertical}
 
+.clima{margin:8px 0 0;font-weight:600;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
+.clima small{flex-basis:100%;font-weight:400;font-size:12px;color:var(--rosa)}
+.docs .doc{border-top:1px solid rgba(20,7,8,.15);padding:10px 0}
+.docs .doc img{width:100%;max-height:220px;object-fit:cover;border-radius:10px;display:block}
+.doc-n{font-size:13px;font-weight:600;margin:6px 0;overflow-wrap:anywhere}
+.volver{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:6px;background:var(--oro);color:var(--negro);font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.volver svg{width:16px;height:16px}
+
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -194,6 +202,7 @@ button{font:inherit;cursor:pointer}
 
 <main class="wrap" id="app"></main>
 
+<a class="volver" id="volver" href="https://www.google.com/maps/dir/?api=1&destination=Hostal%20Regina%2C%20Carrer%20de%20Sant%20Miquel%2077%2C%20Palma&travelmode=walking" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13" cy="4" r="2"/><path d="M10 8.5l3-1.5 3 3 3 1-.6 1.8-3.6-1.2-1.2-1.2-1 4 2.4 2.6V22h-2v-4.2l-2.4-2.4-1 4.6H7.6l1.6-8.4-1.6.8V16H5.6v-4.8z"/></svg>Volver al hostal</a>
 <nav class="nav" aria-label="Secciones">
   <ul>
     <li><a href="#hoy" data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoy</a></li>
@@ -410,6 +419,47 @@ const PLANB=[
 function planBDia(i){const p=PLANB[i];if(!p||!p.length)return '';
   return `<details class="planb"><summary>☂ Si llueve</summary><ul>${p.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`}
 
+/* ---------- Previsión del tiempo (Open-Meteo, sin datos personales) ---------- */
+const CLIMA_LUG={palma:[39.5696,2.6502],soller:[39.7665,2.7150]};
+const COD_TIEMPO=c=>c===0?['☀','despejado']:c<=2?['🌤','poco nuboso']:c===3?['☁','nuboso']:c<=48?['🌫','niebla']:c<=57?['🌦','llovizna']:c<=67?['☂','lluvia']:c<=77?['❄','nieve']:c<=82?['☂','chubascos']:['⛈','tormenta'];
+let CLIMA=null;
+async function cargarClima(){
+  try{
+    const g=async([la,lo])=>{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=Europe%2FMadrid&start_date=${DIAS[0].id}&end_date=${DIAS[DIAS.length-1].id}`);if(!r.ok)throw new Error('http');return (await r.json()).daily};
+    const [p,s]=await Promise.all([g(CLIMA_LUG.palma),g(CLIMA_LUG.soller)]);
+    CLIMA={t:Date.now(),palma:p,soller:s};LS.set('clima',CLIMA);
+    if(vistaActual()==='hoy')render();
+  }catch(e){}
+}
+function climaDia(d){
+  if(!CLIMA)CLIMA=LS.get('clima',null);
+  if(!CLIMA)return '';
+  const q=d.id==='2026-12-07'?CLIMA.soller:CLIMA.palma, i=q&&q.time?q.time.indexOf(d.id):-1;
+  if(i<0)return '';
+  const [ic,tx]=COD_TIEMPO(q.weathercode[i]);
+  const hace=Math.max(0,Math.round((Date.now()-CLIMA.t)/36e5));
+  return `<p class="clima"><span aria-hidden="true">${ic}</span> ${Math.round(q.temperature_2m_max[i])}° / ${Math.round(q.temperature_2m_min[i])}° · ${tx} · lluvia ${q.precipitation_probability_max[i]}%<small>${d.id==='2026-12-07'?'En Sóller. ':''}Previsión de ${hace<1?'hace menos de 1 h':'hace '+hace+' h'}</small></p>`;
+}
+
+/* ---------- Entradas y capturas guardadas en el móvil (IndexedDB) ---------- */
+const IDB=()=>new Promise((ok,ko)=>{try{const r=indexedDB.open('mallorca-docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}});
+const docsAll=async()=>{const d=await IDB();return new Promise((ok,ko)=>{const q=d.transaction('docs').objectStore('docs').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})};
+const docsAdd=async f=>{const d=await IDB();return new Promise((ok,ko)=>{const t=d.transaction('docs','readwrite');t.objectStore('docs').add({name:f.name,type:f.type,blob:f,t:Date.now()});t.oncomplete=ok;t.onerror=()=>ko(t.error)})};
+const docsDel=async id=>{const d=await IDB();return new Promise((ok,ko)=>{const t=d.transaction('docs','readwrite');t.objectStore('docs').delete(id);t.oncomplete=ok;t.onerror=()=>ko(t.error)})};
+let docUrls=[];
+async function pintarDocs(){
+  const box=document.getElementById('docs-list');if(!box)return;
+  docUrls.forEach(u=>URL.revokeObjectURL(u));docUrls=[];
+  try{
+    const l=await docsAll();
+    if(!l.length){box.innerHTML='<p class="nota">Todavía no hay nada guardado.</p>';return}
+    box.innerHTML=l.map(x=>{const u=URL.createObjectURL(x.blob);docUrls.push(u);const img=(x.type||'').startsWith('image/');
+      return `<div class="doc">${img?`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(x.name)}"></a>`:''}
+        <div class="doc-n">${esc(x.name)}</div>
+        <div class="acciones"><a class="btn" href="${u}" target="_blank" rel="noopener">Abrir</a><button class="btn sec" data-docdel="${x.id}">Quitar</button></div></div>`}).join('');
+  }catch(e){box.innerHTML='<p class="nota">Este navegador no deja guardar archivos aquí.</p>'}
+}
+
 /* ---------- Estado local ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('mlc-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mlc-'+k,JSON.stringify(v))}catch(e){}}};
 let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:'google',abierta:null,
@@ -458,7 +508,7 @@ function vistaHoy(){
   const d=DIAS[st.dia], esHoy=d.id===now.fecha;
   let actual=-1; if(esHoy) d.items.forEach((it,i)=>{if(aMin(it.h)<=now.min) actual=i});
   let h=`<div class="dias" role="group" aria-label="Elegir día">${DIAS.map((x,i)=>`<button class="dia-btn" data-dia="${i}" aria-pressed="${i===st.dia}"><span class="s">${x.c}</span><span class="d">${x.n}</span></button>`).join('')}</div>
-  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}${rutasDia(st.dia)}${planBDia(st.dia)}`;
+  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p>${climaDia(d)}</div>${guiaDia(st.dia)}${rutasDia(st.dia)}${planBDia(st.dia)}`;
   if(idx<0 && st.dia===0 && now.fecha<DIAS[0].id) h+=`<div class="aviso">Todavía no estáis en Palma. Durante el viaje esta pantalla se abre sola en el día de hoy y marca lo que toca ahora.</div>`;
   h+=`<ol class="tl">${d.items.map((it,i)=>{
     const r=it.res?getRes(it.res):null;
@@ -527,6 +577,9 @@ function vistaExtras(){
     <div class="acciones"><a class="btn sec" href="${urlMapa('Stow Your Bags, Carrer dels Caputxins 11, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Ir a la taquilla</a></div></div>
    <div class="card"><h3>Google Maps</h3><div class="nota">Todos los botones de ruta abren Google Maps (en el iPhone también; instálala desde la App Store si no la tienes).</div>
     <div class="nota" style="margin-top:8px">Para tener rutas sin datos: en Google Maps, busca Palma, toca tu foto y elige «Mapas sin conexión». Repite con Sóller.</div></div>
+   <div class="card docs"><h3>Mis entradas y capturas</h3><div class="nota">Sube la captura o el PDF de la entrada de la Catedral, los vuelos y el hostal. Se guardan solo en este móvil y se ven sin conexión.</div>
+    <div class="acciones"><label class="btn" for="doc-in">Añadir archivo</label><input id="doc-in" type="file" accept="image/*,application/pdf" multiple hidden></div>
+    <div id="docs-list"></div></div>
    <div class="card notas"><h3>Notas privadas</h3><div class="nota">Se guardan solo en este móvil. No las ve nadie más.</div>
     <label for="nt-codigo">Código de acceso del hostal<input id="nt-codigo" data-nota="codigo" value="${esc(NOTAS.codigo||'')}" autocomplete="off"></label>
     <label for="nt-ida">Localizador del vuelo de ida<input id="nt-ida" data-nota="ida" value="${esc(NOTAS.ida||'')}" autocomplete="off"></label>
@@ -543,6 +596,7 @@ function render(){
   const v=vistaActual();
   app.innerHTML=`<section class="vista">${({hoy:vistaHoy,cerca:vistaCerca,reservas:vistaReservas,extras:vistaExtras})[v]()}</section><p class="pie">Datos del plan del viaje a 1 de diciembre de 2026</p>`;
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='extras')pintarDocs();
   const pend=reservas().filter(r=>r.estado!=='confirmada').length, b=document.getElementById('badge');
   b.textContent=pend; b.hidden=!pend;
   const now=ahoraPalma(), dd=Math.round((Date.parse(DIAS[0].id)-Date.parse(now.fecha))/864e5), c=document.getElementById('cuenta');
@@ -554,6 +608,7 @@ app.addEventListener('click',e=>{
   if(t.dataset.dia){st.dia=+t.dataset.dia;render();return}
   if(t.dataset.cat){st.cat=t.dataset.cat;render();return}
   if(t.dataset.mapa){st.mapa=t.dataset.mapa;LS.set('mapa',st.mapa);render();return}
+  if(t.dataset.docdel){docsDel(+t.dataset.docdel).then(pintarDocs);return}
   if(t.dataset.abrir){st.abierta=st.abierta===t.dataset.abrir?null:t.dataset.abrir;render();const i=document.getElementById('nota-'+t.dataset.abrir);i&&i.focus();return}
   if(t.dataset.desh){const id=t.dataset.desh;setEstado(id,'pendiente','');return}
   if(t.dataset.borrar){delRes(t.dataset.borrar);return}
@@ -567,6 +622,7 @@ app.addEventListener('submit',e=>{
 app.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.nota){const n=LS.get('notas',{});n[t.dataset.nota]=t.value;LS.set('notas',n)}});
 app.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='doc-in'){(async()=>{for(const f of t.files){try{await docsAdd(f)}catch(err){}}t.value='';pintarDocs()})();return}
   if(t.dataset.ck){st.checks[t.dataset.ck]=t.checked;LS.set('checks',st.checks);t.closest('.check').classList.toggle('done',t.checked);return}
   if(t.id==='ref'){st.ref=t.value;st.geoMsg='';
     if(t.value==='gps'){
@@ -595,6 +651,7 @@ app.addEventListener('focusout',()=>setTimeout(()=>{if(pendRender&&!(document.ac
   },e=>{clearTimeout(timer);sync='No se pudieron cargar las reservas compartidas. Recarga la página más tarde.';renderSiLibre()});
 })();
 setInterval(()=>{if(vistaActual()==='hoy')render()},60000);
+cargarClima();
 </script>
 
 </body></html>
