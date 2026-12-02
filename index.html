@@ -160,6 +160,13 @@ button{font:inherit;cursor:pointer}
 .tramo{display:block;background:rgba(251,237,227,.08);border-radius:10px;padding:8px 10px;text-decoration:none;font-weight:600;font-size:13px}
 .nota-apple{font-size:12px;color:var(--rosa);margin:8px 0 0}
 
+.planb{background:rgba(20,7,8,.55);border:1.5px solid var(--oro);border-radius:14px;padding:10px 14px;margin:0 0 16px}
+.planb summary{font-weight:700;cursor:pointer;color:var(--oro)}
+.planb ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.notas label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-top:8px}
+.notas input,.notas textarea{font:inherit;font-weight:400;border:1.5px solid var(--negro);border-radius:10px;padding:8px 10px;background:#fff;color:var(--negro);width:100%}
+.notas textarea{min-height:90px;resize:vertical}
+
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -287,7 +294,7 @@ const DIAS=[
   {h:'10:30',t:'Check-out y maletas',lugar:'Consigna del hostal o taquilla Stow Your Bags',nota:'Antes de las 11:00.',res:'maletas',q:'Hostal Regina, Carrer de Sant Miquel 77, Palma'},
   {h:'11:00',t:'Paseo tranquilo por la Plaza Mayor',lugar:'Último vistazo a los mercadillos',q:'Plaça Major, Palma'},
   {h:'14:00',t:'Comida cerca del hostal',lugar:'Por decidir',nota:'Ideas: Can Jaume Llonguets, Bar Micar o Raimundo (confirmar festivo).',tags:['pendiente']},
-  {h:'16:15',t:'Salida al aeropuerto',lugar:'Recoger maletas y taxi o bus',q:'Aeropuerto de Palma de Mallorca',modo:'driving'},
+  {h:'16:15',t:'Taxi al aeropuerto',lugar:'Recoger maletas y taxi (o Uber) en la puerta del hostal o en la Plaza de España',nota:'Salís pronto para ir sin agobios: el vuelo es a las 19:15 y solo lleváis equipaje de cabina.',q:'Aeropuerto de Palma de Mallorca',modo:'driving'},
   {h:'19:15',t:'Vuelo de vuelta (Air Europa)',lugar:'Parking AENA P2 a la llegada',tags:['fijo']}]}
 ];
 
@@ -392,6 +399,17 @@ function rutasDia(i){const rs=RUTAS[i]||[];if(!rs.length)return '';
       <details class="tramos"${multi?'':' open'}><summary>${multi?'Tramo a tramo':'Tramos'}</summary><div class="tramos-l">${tramos}</div></details>
       ${st.mapa==='apple'&&r.stops.length>2?'<p class="nota-apple">Apple Maps no admite varias paradas en un enlace: usa los tramos de uno en uno, o cambia a Google Maps en Extras.</p>':''}</div>`}).join('')+`</section>`}
 
+/* ---------- Plan B si llueve ---------- */
+const PLANB=[
+ ['La cena en Taco Bell está en la misma Plaza de España: a dos pasos del hostal, sin paraguas.','Si apetece algo sentados: Bar Micar (tortilla y bocadillos, abre hasta las 23:00).'],
+ ['De Es Berenar a la Catedral son 16 minutos a pie: con lluvia, taxi. La Catedral y la Almudaina son interiores y la comida en Celler Pagès también.','Sa Llotja y el Parc de la Mar se ven mal con lluvia: cambiad ese rato por un café en la Plaça de Sant Francesc o en Ca\'n Joan de s\'Aigo (abre hasta las 21:00).','Los Banys Àrabs son pequeños y se ven en un cuarto de hora; la Plaza Mayor tiene soportales para el mercadillo.','Al Hard Rock, en taxi o Uber en lugar de andando.'],
+ ['Bellver tiene patio y salas interiores, pero la subida y las vistas piden buen tiempo. Con lluvia, retrasad el castillo y empezad por Cala Major en taxi o salid directamente hacia Bugambilia.','El paseo de Cala Major a Bugambilia (26 minutos), en taxi.','La merienda en Ca\'n Joan de s\'Aigo puede adelantarse: abre de 8:00 a 21:00.'],
+ ['En Caliu el patio es solo si no llueve: llamad el domingo o el mismo lunes (602 72 60 31) para que os pasen dentro con la misma reserva.','En Sóller, la iglesia de Sant Bartomeu y el mercado son plan de lluvia; el tranvía también.','El bus 204 funciona igual: 17:35 desde Sóller Centro.'],
+ ['Cafetería Correos y los soportales de la Plaza Mayor son plan de lluvia.','Las maletas, en la consigna del hostal o en la taquilla de Stow Your Bags; al aeropuerto, en taxi o Uber desde la puerta.']
+];
+function planBDia(i){const p=PLANB[i];if(!p||!p.length)return '';
+  return `<details class="planb"><summary>☂ Si llueve</summary><ul>${p.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`}
+
 /* ---------- Estado local ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('mlc-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mlc-'+k,JSON.stringify(v))}catch(e){}}};
 let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:'google',abierta:null,
@@ -440,7 +458,7 @@ function vistaHoy(){
   const d=DIAS[st.dia], esHoy=d.id===now.fecha;
   let actual=-1; if(esHoy) d.items.forEach((it,i)=>{if(aMin(it.h)<=now.min) actual=i});
   let h=`<div class="dias" role="group" aria-label="Elegir día">${DIAS.map((x,i)=>`<button class="dia-btn" data-dia="${i}" aria-pressed="${i===st.dia}"><span class="s">${x.c}</span><span class="d">${x.n}</span></button>`).join('')}</div>
-  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}${rutasDia(st.dia)}`;
+  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p></div>${guiaDia(st.dia)}${rutasDia(st.dia)}${planBDia(st.dia)}`;
   if(idx<0 && st.dia===0 && now.fecha<DIAS[0].id) h+=`<div class="aviso">Todavía no estáis en Palma. Durante el viaje esta pantalla se abre sola en el día de hoy y marca lo que toca ahora.</div>`;
   h+=`<ol class="tl">${d.items.map((it,i)=>{
     const r=it.res?getRes(it.res):null;
@@ -498,6 +516,7 @@ function vistaReservas(){
   </form>`;
 }
 function vistaExtras(){
+  const NOTAS=LS.get('notas',{});
   const ck=(lista,pref)=>lista.map((t,i)=>{const k=pref+i,on=!!st.checks[k];return `<label class="check ${on?'done':''}" for="ck-${k}"><input type="checkbox" id="ck-${k}" data-ck="${k}" ${on?'checked':''}><span>${esc(t)}</span></label>`}).join('');
   return `<h2 class="sec-tit">Extras</h2>
   <div class="lista">
@@ -508,6 +527,11 @@ function vistaExtras(){
     <div class="acciones"><a class="btn sec" href="${urlMapa('Stow Your Bags, Carrer dels Caputxins 11, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Ir a la taquilla</a></div></div>
    <div class="card"><h3>Google Maps</h3><div class="nota">Todos los botones de ruta abren Google Maps (en el iPhone también; instálala desde la App Store si no la tienes).</div>
     <div class="nota" style="margin-top:8px">Para tener rutas sin datos: en Google Maps, busca Palma, toca tu foto y elige «Mapas sin conexión». Repite con Sóller.</div></div>
+   <div class="card notas"><h3>Notas privadas</h3><div class="nota">Se guardan solo en este móvil. No las ve nadie más.</div>
+    <label for="nt-codigo">Código de acceso del hostal<input id="nt-codigo" data-nota="codigo" value="${esc(NOTAS.codigo||'')}" autocomplete="off"></label>
+    <label for="nt-ida">Localizador del vuelo de ida<input id="nt-ida" data-nota="ida" value="${esc(NOTAS.ida||'')}" autocomplete="off"></label>
+    <label for="nt-vuelta">Localizador del vuelo de vuelta<input id="nt-vuelta" data-nota="vuelta" value="${esc(NOTAS.vuelta||'')}" autocomplete="off"></label>
+    <label for="nt-otros">Otras notas<textarea id="nt-otros" data-nota="otros">${esc(NOTAS.otros||'')}</textarea></label></div>
    <div class="card"><h3>Por comprobar</h3>${ck(PENDIENTES,'p')}</div>
    <div class="card"><h3>Maleta de cabina</h3>${ck(MALETA,'m')}</div>
   </div>`;
@@ -540,6 +564,7 @@ app.addEventListener('submit',e=>{
   if(f.id==='nueva'){const g=id=>document.getElementById(id).value.trim();
     errorMsg='';addRes({t:g('n-t'),dia:g('n-d'),h:g('n-h'),tel:g('n-tel'),estado:g('n-e'),det:'Añadida por vosotros',nueva:true,nota:''});f.reset();}
 });
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.nota){const n=LS.get('notas',{});n[t.dataset.nota]=t.value;LS.set('notas',n)}});
 app.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.ck){st.checks[t.dataset.ck]=t.checked;LS.set('checks',st.checks);t.closest('.check').classList.toggle('done',t.checked);return}
