@@ -394,7 +394,7 @@ function rutasDia(i){const rs=RUTAS[i]||[];if(!rs.length)return '';
 
 /* ---------- Estado local ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('mlc-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mlc-'+k,JSON.stringify(v))}catch(e){}}};
-let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:LS.get('mapa','google'),abierta:null,
+let st={dia:null,cat:'todo',ref:'hostal',geo:null,geoMsg:'',mapa:'google',abierta:null,
   res:LS.get('res',{}), nuevas:LS.get('nuevas',[]), checks:LS.get('checks',{})};
 let DB=null, remota=null, sync='cargando';
 let BASE=RESERVAS_BASE;
@@ -506,7 +506,7 @@ function vistaExtras(){
    <div class="card"><h3>Vuelos y parking</h3><dl class="datos"><dt>Ida</dt><dd>Vie 4 · 19:00, llega 20:20</dd><dt>Vuelta</dt><dd>Mar 8 · 19:15</dd><dt>Equipaje</dt><dd>Solo cabina</dd><dt>Parking</dt><dd>AENA P2</dd></dl></div>
    <div class="card"><h3>Maletas el martes</h3><div class="nota">Opción A: consigna gratis del hostal (confirmar). Opción B: taquilla Stow Your Bags, C/ Caputxins 11, a 1 minuto de Plaza de España, 7:00-23:00, desde 1,49 €.</div>
     <div class="acciones"><a class="btn sec" href="${urlMapa('Stow Your Bags, Carrer dels Caputxins 11, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Ir a la taquilla</a></div></div>
-   <div class="card"><h3>Mapa preferido</h3><div class="nota">Los botones de ruta abren esta app.</div><div class="acciones"><div class="seg" role="group" aria-label="App de mapas"><button data-mapa="google" aria-pressed="${st.mapa==='google'}">Google Maps</button><button data-mapa="apple" aria-pressed="${st.mapa==='apple'}">Apple Maps</button></div></div>
+   <div class="card"><h3>Google Maps</h3><div class="nota">Todos los botones de ruta abren Google Maps (en el iPhone también; instálala desde la App Store si no la tienes).</div>
     <div class="nota" style="margin-top:8px">Para tener rutas sin datos: en Google Maps, busca Palma, toca tu foto y elige «Mapas sin conexión». Repite con Sóller.</div></div>
    <div class="card"><h3>Por comprobar</h3>${ck(PENDIENTES,'p')}</div>
    <div class="card"><h3>Maleta de cabina</h3>${ck(MALETA,'m')}</div>
