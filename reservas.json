@@ -73,10 +73,11 @@
   "id": "caliu",
   "t": "Caliu Parrilla Grill (Sóller)",
   "dia": "2026-12-07",
-  "h": "14:00",
-  "estado": "pendiente",
-  "det": "Pedir patio. Probar también por WhatsApp.",
-  "tel": "+34 602 72 60 31"
+  "h": "14:30",
+  "estado": "confirmada",
+  "det": "Reservado por teléfono para las 14:30. Piden patio solo si no llueve: llamar el domingo para preguntar si está cubierto o si pasan dentro.",
+  "tel": "+34 602 72 60 31",
+  "nota": "Lunes 14:30, patio si no llueve"
  },
  {
   "id": "sapremsa",
