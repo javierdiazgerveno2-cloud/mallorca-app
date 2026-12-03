@@ -213,6 +213,9 @@ details.ac-p[open]>summary .ac-c{transform:rotate(-135deg)}
 details.ac-p .guia,details.ac-p .rutas,details.ac-p .planb{background:transparent;border:0;padding:0;margin:8px 0 0}
 details.ac-p .guia>ul{margin-top:4px}
 
+/* Portada y días fijos: solo se desplaza el contenido */
+.hero{position:sticky;top:0;z-index:14;background:var(--rojo)}
+.dias{top:var(--hh,150px)}
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -673,6 +676,7 @@ function render(){
   const pend=reservas().filter(r=>r.estado!=='confirmada').length, b=document.getElementById('badge');
   b.textContent=pend; b.hidden=!pend;
   const now=ahoraPalma(), dd=Math.round((Date.parse(DIAS[0].id)-Date.parse(now.fecha))/864e5), c=document.getElementById('cuenta');
+  const hh=document.querySelector('.hero');if(hh)document.documentElement.style.setProperty('--hh',hh.offsetHeight+'px');
   c.innerHTML= dd>0?`Faltan <b>${dd}</b> ${dd===1?'día':'días'} para volar`: dd>-5?`<b>Día ${1-dd}</b> de 5 en Palma`:'Viaje terminado';
 }
 function guardarRes(){LS.set('res',st.res);LS.set('nuevas',st.nuevas)}
