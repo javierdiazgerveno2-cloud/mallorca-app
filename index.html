@@ -175,6 +175,44 @@ button{font:inherit;cursor:pointer}
 .volver{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:6px;background:var(--oro);color:var(--negro);font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .volver svg{width:16px;height:16px}
 
+
+/* Rediseño: acordeones y portada compacta */
+.hero{padding-top:12px}
+.hero h1{font-size:clamp(28px,8.4vw,40px);line-height:.95;margin:4px 0 0;white-space:nowrap}
+.cuenta{margin-top:8px;padding:4px 10px;font-size:12px}
+.seu{max-height:96px}
+.dias{position:sticky;top:0;z-index:12;background:var(--rojo);padding:10px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+.dia-cab{margin:12px 0 10px}
+.dia-cab h2{font-size:34px}
+.sig{background:var(--oro);color:var(--negro);border-radius:16px;padding:12px 14px;margin:0 0 12px;display:grid;gap:6px}
+.sig .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sig .h{font-family:var(--display);font-weight:900;font-size:34px;line-height:1}
+.sig .t{font-weight:700;font-size:17px}
+.sig .btn{background:var(--negro);color:var(--oro);justify-self:start}
+.imp{background:var(--negro);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.imp h3{font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;color:var(--oro);margin:0 0 6px}
+.imp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.imp li{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:baseline;font-size:15px}
+.imp li b{font-family:var(--display);font-size:22px;color:var(--oro);font-variant-numeric:tabular-nums}
+.imp .ok{color:#8fe3a0;font-size:12px;font-weight:700}
+details.ac>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
+details.ac>summary::-webkit-details-marker{display:none}
+.ac-i{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--rojo);display:grid;place-items:center;font-size:21px}
+.ac-t{display:grid;min-width:0;flex:1}
+.ac-t b{font-size:17px;line-height:1.2}
+.ac-t small{font-size:12.5px;opacity:.7}
+.ac-c{flex:0 0 auto;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin-right:4px}
+details.ac[open]>summary .ac-c{transform:rotate(-135deg)}
+.ac-b{padding-top:10px}
+.ac-b>p:first-child{margin-top:0}
+details.ac-p{background:var(--negro);border-radius:16px;padding:10px 14px;margin:0 0 12px;color:var(--crema)}
+details.ac-p>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-family:var(--display);font-weight:800;font-size:21px;text-transform:uppercase;color:var(--oro);min-height:40px}
+details.ac-p>summary::-webkit-details-marker{display:none}
+details.ac-p>summary .ac-c{margin-left:auto}
+details.ac-p[open]>summary .ac-c{transform:rotate(-135deg)}
+details.ac-p .guia,details.ac-p .rutas,details.ac-p .planb{background:transparent;border:0;padding:0;margin:8px 0 0}
+details.ac-p .guia>ul{margin-top:4px}
+
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -378,7 +416,7 @@ const GUIA=[
 function guiaDia(i){const g=GUIA[i];if(!g)return '';
   return `<div class="galeria" aria-label="Fotos del día">${g.fotos.map(([f,c,a])=>`<figure class="foto"><img loading="lazy" src="${FOTO(f)}" alt="${esc(c)}" onerror="this.closest('figure').hidden=true"><figcaption>${esc(c)}<small>Foto: ${esc(a)} · Wikimedia Commons</small></figcaption></figure>`).join('')}</div>
   <p class="intro">${esc(g.intro)}</p>
-  <details class="guia" open><summary>Guía del día</summary><ul>${g.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`}
+  <div class="guia"><ul>${g.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`}
 
 /* ---------- Rutas a pie con varias paradas ---------- */
 const HOSTAL='Hostal Regina, Carrer de Sant Miquel 77, Palma';
@@ -501,6 +539,19 @@ const txtModo={walking:'Ruta a pie',driving:'Cómo llegar',transit:'En transport
 
 /* ---------- Vistas ---------- */
 const app=document.getElementById('app');
+const AC={};
+function acx(t,ico,sub,body,def,cls){const o=(t in AC)?AC[t]:def;return `<details class="card ac ${cls||''}" data-ac="${esc(t)}"${o?' open':''}><summary><span class="ac-i">${ico}</span><span class="ac-t"><b>${esc(t)}</b><small>${esc(sub)}</small></span><i class="ac-c"></i></summary><div class="ac-b">${body}</div></details>`}
+function acp(k,tit,body,def){const o=(k in AC)?AC[k]:def;return `<details class="ac-p" data-ac="${k}"${o?' open':''}><summary>${tit}<i class="ac-c"></i></summary>${body}</details>`}
+app.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.ac;if(k)AC[k]=e.target.open},true);
+function sigCard(d,esHoy,now){
+  if(!esHoy)return '';
+  const it=d.items.find(x=>aMin(x.h)>now.min);
+  if(!it)return '';
+  return `<div class="sig"><span class="k">Siguiente</span><span class="h">${it.h}</span><span class="t">${esc(it.t)}</span>${it.q?`<a class="btn" href="${urlMapa(it.q,it.modo||'walking')}" target="_blank" rel="noopener">${ICO_PIE}${txtModo[it.modo||'walking']}</a>`:''}</div>`}
+function impCard(d){
+  const k=d.items.filter(x=>(x.tags||[]).includes('fijo')||x.res).slice(0,4);
+  if(!k.length)return '';
+  return `<section class="imp"><h3>Lo importante</h3><ul>${k.map(x=>{const r=x.res?getRes(x.res):null;return `<li><b>${x.h}</b><span>${esc(x.t)}${r&&r.estado==='confirmada'?' <span class="ok">✔ confirmada</span>':''}${r&&r.estado!=='confirmada'?' <span class="ok" style="color:var(--oro)">· por reservar</span>':''}</span></li>`}).join('')}</ul></section>`}
 function vistaHoy(){
   const now=ahoraPalma();
   const idx=DIAS.findIndex(d=>d.id===now.fecha);
@@ -508,7 +559,7 @@ function vistaHoy(){
   const d=DIAS[st.dia], esHoy=d.id===now.fecha;
   let actual=-1; if(esHoy) d.items.forEach((it,i)=>{if(aMin(it.h)<=now.min) actual=i});
   let h=`<div class="dias" role="group" aria-label="Elegir día">${DIAS.map((x,i)=>`<button class="dia-btn" data-dia="${i}" aria-pressed="${i===st.dia}"><span class="s">${x.c}</span><span class="d">${x.n}</span></button>`).join('')}</div>
-  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p>${climaDia(d)}</div>${guiaDia(st.dia)}${rutasDia(st.dia)}${planBDia(st.dia)}`;
+  <div class="dia-cab"><h2>${esc(d.tit)}</h2><p>${esc(d.sub)}</p>${climaDia(d)}</div>${sigCard(d,esHoy,now)}${impCard(d)}`;
   if(idx<0 && st.dia===0 && now.fecha<DIAS[0].id) h+=`<div class="aviso">Todavía no estáis en Palma. Durante el viaje esta pantalla se abre sola en el día de hoy y marca lo que toca ahora.</div>`;
   h+=`<ol class="tl">${d.items.map((it,i)=>{
     const r=it.res?getRes(it.res):null;
@@ -525,6 +576,10 @@ function vistaHoy(){
       <div class="card"><h3>${esc(it.t)}</h3><div class="lugar">${esc(it.lugar||'')}</div>${it.nota?`<div class="nota">${esc(it.nota)}</div>`:''}
       ${r&&r.estado==='confirmada'&&r.nota?`<div class="ok-nota">${esc(r.nota)}</div>`:''}
       ${chips.length?`<div class="chips">${chips.join('')}</div>`:''}${acc?`<div class="acciones">${acc}</div>`:''}</div></li>`}).join('')}</ol>`;
+  const gd=guiaDia(st.dia), rd=rutasDia(st.dia), pb=planBDia(st.dia);
+  if(gd)h+=acp('guia'+st.dia,'📷 Fotos y guía del día',gd,false);
+  if(rd)h+=acp('rutas'+st.dia,'🚶 Rutas a pie del día',rd,false);
+  if(pb)h+=pb;
   return h;
 }
 function dist(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const s=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
@@ -570,41 +625,41 @@ function vistaExtras(){
   const ck=(lista,pref)=>lista.map((t,i)=>{const k=pref+i,on=!!st.checks[k];return `<label class="check ${on?'done':''}" for="ck-${k}"><input type="checkbox" id="ck-${k}" data-ck="${k}" ${on?'checked':''}><span>${esc(t)}</span></label>`}).join('');
   return `<h2 class="sec-tit">Extras</h2>
   <div class="lista">
-   <div class="card"><h3>Hostal Regina</h3><dl class="datos"><dt>Dirección</dt><dd>C/ Sant Miquel 77, Palma</dd><dt>Teléfono</dt><dd class="tel">+34 871 71 69 21</dd><dt>Correo</dt><dd class="tel">holabrick@thebricks.es</dd><dt>Entrada</dt><dd>Self check-in con código, sin recepción</dd><dt>Salida</dt><dd>Martes 8 antes de las 11:00</dd></dl>
-    <div class="acciones"><a class="btn" href="${urlMapa('Hostal Regina, Carrer de Sant Miquel 77, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Volver al hostal</a></div></div>
-   <div class="card"><h3>Vuelos y parking</h3><dl class="datos"><dt>Ida</dt><dd>Vie 4 · 19:00, llega 20:20</dd><dt>Vuelta</dt><dd>Mar 8 · 19:15</dd><dt>Equipaje</dt><dd>Solo cabina</dd><dt>Parking</dt><dd>AENA P2</dd></dl></div>
-   <div class="card"><h3>Maletas el martes</h3><div class="nota">Opción A: consigna gratis del hostal (confirmar). Opción B: taquilla Stow Your Bags, C/ Caputxins 11, a 1 minuto de Plaza de España, 7:00-23:00, desde 1,49 €.</div>
-    <div class="acciones"><a class="btn sec" href="${urlMapa('Stow Your Bags, Carrer dels Caputxins 11, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Ir a la taquilla</a></div></div>
-   <div class="card"><h3>Google Maps</h3><div class="nota">Todos los botones de ruta abren Google Maps (en el iPhone también; instálala desde la App Store si no la tienes).</div>
-    <div class="nota" style="margin-top:8px">Para tener rutas sin datos: en Google Maps, busca Palma, toca tu foto y elige «Mapas sin conexión». Repite con Sóller.</div></div>
-   <div class="card"><h3>Vuelo de ida UX6097</h3>
+   ${acx("Hostal Regina","🏨","Dirección, código y salida",`<dl class="datos"><dt>Dirección</dt><dd>C/ Sant Miquel 77, Palma</dd><dt>Teléfono</dt><dd class="tel">+34 871 71 69 21</dd><dt>Correo</dt><dd class="tel">holabrick@thebricks.es</dd><dt>Entrada</dt><dd>Self check-in con código, sin recepción</dd><dt>Salida</dt><dd>Martes 8 antes de las 11:00</dd></dl>
+    <div class="acciones"><a class="btn" href="${urlMapa('Hostal Regina, Carrer de Sant Miquel 77, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Volver al hostal</a></div>`,1,"")}
+   ${acx("Vuelos y parking","✈️","Resumen de horas",`<dl class="datos"><dt>Ida</dt><dd>Vie 4 · 19:00, llega 20:20</dd><dt>Vuelta</dt><dd>Mar 8 · 19:15</dd><dt>Equipaje</dt><dd>Solo cabina</dd><dt>Parking</dt><dd>AENA P2</dd></dl>`,0,"")}
+   ${acx("Vuelo de ida UX6097","🛫","Vie 4 · 19:00",`
     <p><b>Air Europa, viernes 4 de dic.</b> Madrid-Barajas (MAD) a Palma (PMI). Salida 19:00, llegada prevista 20:20.</p>
     <div class="acciones"><a class="btn" href="https://www.aena.es/en/flight-info.html" target="_blank" rel="noopener">Vuelos en AENA</a><a class="btn" href="https://www.avionio.com/en/flight/ux-6097" target="_blank" rel="noopener">Estado del UX6097</a></div>
-    <div class="nota">Necesitan conexión. AENA es la fuente oficial del aeropuerto (buscad MAD y el vuelo UX6097); Avionio es una web de terceros. La terminal y la puerta no aparecen hasta pocas horas antes: mirad también los paneles del aeropuerto.</div></div>
-   <div class="card"><h3>Vuelo de vuelta UX6078</h3>
+    <div class="nota">Necesitan conexión. AENA es la fuente oficial del aeropuerto (buscad MAD y el vuelo UX6097); Avionio es una web de terceros. La terminal y la puerta no aparecen hasta pocas horas antes: mirad también los paneles del aeropuerto.</div>`,0,"")}
+   ${acx("Vuelo de vuelta UX6078","🛬","Mar 8 · 19:15",`
     <p><b>Air Europa, martes 8 de dic.</b> Palma (PMI) a Madrid (MAD). Salida 19:15; la web de seguimiento da la llegada a las 20:45.</p>
     <div class="acciones"><a class="btn" href="https://www.aena.es/en/flight-info.html" target="_blank" rel="noopener">Vuelos en AENA</a><a class="btn" href="https://www.avionio.com/en/flight/ux-6078" target="_blank" rel="noopener">Estado del UX6078</a></div>
-    <div class="nota">Necesitan conexión. Esa web aún no mostraba el vuelo del día 8: comprobadlo en AENA y en vuestra reserva.</div></div>
-   <div class="card"><h3>Mercadillos navideños</h3><div class="nota">Horario del Parc de Nadal según su web oficial (parcdenadal.com). La Fira solo la he visto en prensa; confírmala en palma.es antes de ir.</div>
+    <div class="nota">Necesitan conexión. Esa web aún no mostraba el vuelo del día 8: comprobadlo en AENA y en vuestra reserva.</div>`,0,"")}
+   ${acx("Mis entradas y capturas","🎟️","Tus entradas, sin conexión",`<div class="nota">Sube la captura o el PDF de la entrada de la Catedral, los vuelos y el hostal. Se guardan solo en este móvil y se ven sin conexión.</div>
+    <div class="acciones"><label class="btn" for="doc-in">Añadir archivo</label><input id="doc-in" type="file" accept="image/*,application/pdf" multiple hidden></div>
+    <div id="docs-list"></div>`,0,"docs")}
+   ${acx("Maletas el martes","🧳","Consigna y taquilla",`<div class="nota">Opción A: consigna gratis del hostal (confirmar). Opción B: taquilla Stow Your Bags, C/ Caputxins 11, a 1 minuto de Plaza de España, 7:00-23:00, desde 1,49 €.</div>
+    <div class="acciones"><a class="btn sec" href="${urlMapa('Stow Your Bags, Carrer dels Caputxins 11, Palma')}" target="_blank" rel="noopener">${ICO_PIE}Ir a la taquilla</a></div>`,0,"")}
+   ${acx("Mercadillos navideños","🎄","Parc de Nadal y Fira",`<div class="nota">Horario del Parc de Nadal según su web oficial (parcdenadal.com). La Fira solo la he visto en prensa; confírmala en palma.es antes de ir.</div>
     <p><b>Parc de Nadal</b> (Parc de la Mar, a los pies de la Seu). 60 casetas y pista de hielo, entrada libre. Hasta el 6 de enero.<br>Vie 4, sáb 5, dom 6, lun 7 y mar 8: 13:00–23:30. La web oficial dice: viernes, sábados, festivos y vísperas 13:00–23:30; resto 15:00–22:30. El 6 y el 8 son festivos y el 7 es víspera.</p>
     <p><b>Fira de Nadal i Reis</b> (Plaça Major, la Rambla y Parc de ses Estacions). Todos los días de 10:00 a 21:00. Del 21 de nov al 6 de ene según prensa. Una fuente dice que las fechas de la Plaça Major no están publicadas.</p>
     <p><b>Belén de Cort</b> (Ayuntamiento). Gratis. Entre semana 9:00–20:30; fines de semana y festivos 10:00–20:00.</p>
-    <p class="nota">Idea: pasead por la Plaça Major y la Rambla por la mañana y dejad el Parc de Nadal para la tarde, junto a la Catedral.</p></div>
-   <div class="card"><h3>Recuerdos y colmados</h3><div class="nota">Solo lleváis cabina: lo mejor es comprar el sábado 5 y llevar todo en la mochila. Horarios sacados de webs de terceros; llamad antes si va a ser un plan fijo.</div>
+    <p class="nota">Idea: pasead por la Plaça Major y la Rambla por la mañana y dejad el Parc de Nadal para la tarde, junto a la Catedral.</p>`,0,"")}
+   ${acx("Recuerdos y colmados","🛍️","Sobrasada y ensaimadas",`<div class="nota">Solo lleváis cabina: lo mejor es comprar el sábado 5 y llevar todo en la mochila. Horarios sacados de webs de terceros; llamad antes si va a ser un plan fijo.</div>
     <p><b>Colmado Santo Domingo</b>. Carrer de Sant Domingo, 1, a pocos pasos de la Plaça Major. Tel. 971 71 48 87.<br>Venden sobrasada (la de porc negre es su producto estrella), quesos, aceite, aceitunas y licores. Horario publicado: lun–vie 10:15–19:55, sáb 10:15–19:45, domingo cerrado. No he encontrado nada sobre festivos, así que el 6 y el 8 conviene no contar con él.<br>Una web dice que suelen tener sobrasada en porciones envasadas al vacío. Preguntad en la tienda; ninguna fuente dice que sea elaboración propia.</p>
     <p><b>Forn Fondo</b>. Carrer Unió, 15. Tel. 971 71 16 34. Ensaimadas en muchas variedades, también saladas con sobrasada. Horario sin confirmar.</p>
     <p><b>La Pajarita</b>. Carrer de Sant Nicolau, 2. Tel. 971 71 69 86. Bombones, fruta escarchada y turrón en Navidad.</p>
-    <p class="nota">Cabina: los licores y los frascos de más de 100 ml no pasan el control. Para la sobrasada y las ensaimadas, comprobad la norma de vuestra aerolínea.</p></div>
-   <div class="card docs"><h3>Mis entradas y capturas</h3><div class="nota">Sube la captura o el PDF de la entrada de la Catedral, los vuelos y el hostal. Se guardan solo en este móvil y se ven sin conexión.</div>
-    <div class="acciones"><label class="btn" for="doc-in">Añadir archivo</label><input id="doc-in" type="file" accept="image/*,application/pdf" multiple hidden></div>
-    <div id="docs-list"></div></div>
-   <div class="card notas"><h3>Notas privadas</h3><div class="nota">Se guardan solo en este móvil. No las ve nadie más.</div>
+    <p class="nota">Cabina: los licores y los frascos de más de 100 ml no pasan el control. Para la sobrasada y las ensaimadas, comprobad la norma de vuestra aerolínea.</p>`,0,"")}
+   ${acx("Notas privadas","📝","Códigos y localizadores",`<div class="nota">Se guardan solo en este móvil. No las ve nadie más.</div>
     <label for="nt-codigo">Código de acceso del hostal<input id="nt-codigo" data-nota="codigo" value="${esc(NOTAS.codigo||'')}" autocomplete="off"></label>
     <label for="nt-ida">Localizador del vuelo de ida<input id="nt-ida" data-nota="ida" value="${esc(NOTAS.ida||'')}" autocomplete="off"></label>
     <label for="nt-vuelta">Localizador del vuelo de vuelta<input id="nt-vuelta" data-nota="vuelta" value="${esc(NOTAS.vuelta||'')}" autocomplete="off"></label>
-    <label for="nt-otros">Otras notas<textarea id="nt-otros" data-nota="otros">${esc(NOTAS.otros||'')}</textarea></label></div>
-   <div class="card"><h3>Por comprobar</h3>${ck(PENDIENTES,'p')}</div>
-   <div class="card"><h3>Maleta de cabina</h3>${ck(MALETA,'m')}</div>
+    <label for="nt-otros">Otras notas<textarea id="nt-otros" data-nota="otros">${esc(NOTAS.otros||'')}</textarea></label>`,0,"notas")}
+   ${acx("Por comprobar","☑️","Pendientes",`${ck(PENDIENTES,'p')}`,0,"")}
+   ${acx("Maleta de cabina","🎒","Lista de equipaje",`${ck(MALETA,'m')}`,0,"")}
+   ${acx("Google Maps","🗺️","Mapas sin conexión",`<div class="nota">Todos los botones de ruta abren Google Maps (en el iPhone también; instálala desde la App Store si no la tienes).</div>
+    <div class="nota" style="margin-top:8px">Para tener rutas sin datos: en Google Maps, busca Palma, toca tu foto y elige «Mapas sin conexión». Repite con Sóller.</div>`,0,"")}
   </div>`;
 }
 
