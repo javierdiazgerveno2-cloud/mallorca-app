@@ -57,9 +57,10 @@
   "t": "Bugambilia Street",
   "dia": "2026-12-06",
   "h": "14:00",
-  "estado": "pendiente",
+  "estado": "confirmada",
   "det": "Comida del cumpleaños, solo por teléfono",
-  "tel": "+34 971 40 33 76"
+  "tel": "+34 971 40 33 76",
+  "nota": "Domingo 6 a las 14:00."
  },
  {
   "id": "ensaimada",
