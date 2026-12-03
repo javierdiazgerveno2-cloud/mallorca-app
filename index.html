@@ -214,8 +214,8 @@ details.ac-p .guia,details.ac-p .rutas,details.ac-p .planb{background:transparen
 details.ac-p .guia>ul{margin-top:4px}
 
 /* Portada y días fijos: solo se desplaza el contenido */
-.hero{position:sticky;top:0;z-index:14;background:var(--rojo)}
-.dias{top:var(--hh,150px)}
+.hero{position:relative}
+.dias{top:0}
 /* Barra inferior */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--negro);border-top:2px solid var(--rojo);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
