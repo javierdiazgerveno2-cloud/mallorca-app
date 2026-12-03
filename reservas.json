@@ -37,10 +37,11 @@
   "id": "pages",
   "t": "Celler Pagès",
   "dia": "2026-12-05",
-  "h": "14:00",
-  "estado": "pendiente",
+  "h": "13:00",
+  "estado": "confirmada",
   "det": "Mesa para 3, solo por teléfono",
-  "tel": "+34 971 726 036"
+  "tel": "+34 971 726 036",
+  "nota": "Reservado a las 13:00 (no había otra hora)."
  },
  {
   "id": "hardrock",
