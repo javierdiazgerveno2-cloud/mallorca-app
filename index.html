@@ -715,6 +715,7 @@ app.addEventListener('change',e=>{
 });
 addEventListener('hashchange',()=>{render();scrollTo({top:0})});
 render();
+let ocultaDesde=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){ocultaDesde=Date.now();return}if(ocultaDesde&&Date.now()-ocultaDesde>10*60*1000){st.dia=null;render()}});
 fetch('reservas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){BASE=j;render()}}).catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Reservas compartidas (db). Sin db, el borrador sigue funcionando con copia local. */
