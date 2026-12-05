@@ -310,7 +310,7 @@ const DIAS=[
   {h:'21:15',t:'Check-in Hostal Regina',lugar:'C/ Sant Miquel 77 (junto a Plaza de España)',nota:'Self check-in, sin recepción. Tener a mano el código de acceso.',res:'codigo'},
   {h:'22:00',t:'Cena en Mani',lugar:'C/ 31 de Desembre 1 · junto a la Plaza de España',nota:'Pizzería italiana. Al final cenamos aquí en vez de en Taco Bell, y nos encantó.',q:'Mani Pizza Cucina, Carrer del 31 de Desembre 1, Palma'}]},
  {id:'2026-12-05',c:'Sáb',n:5,tit:'Catedral y casco antiguo',sub:'Horas fijas: 10:30, 13:00 y 21:30. El resto, flexible.',items:[
-  {h:'9:30',t:'Desayuno en Forn Parc s\'Estació',lugar:'C/ Eusebi Estada 13 · junto a la estación intermodal, 6 min del hostal',nota:'Croissants, ensaimadas y café. Hoy abre de 7:30 a 14:00. Solo efectivo. Plan B: Can Jaume Llonguets (C/ Antoni Marquès 17, hasta las 14:00).',q:'Forn Parc s\'Estació, Carrer d\'Eusebi Estada 13, Palma'},
+  {h:'9:30',t:'Desayuno en Can Jaume Llonguets',lugar:'C/ Antoni Marquès 17 · a 300 m del hostal',nota:'Llonguets de jamón, tortilla o sobrasada y café. El sábado abre de 7:00 a 14:00. Forn Parc s\'Estació estaba cerrado: su horario no es fiable.',q:'Can Jaume Llonguets, Carrer d\'Antoni Marquès 17, Palma'},
   {h:'10:00',t:'Paseo a la Catedral',lugar:'1,5 km · unos 20 min · salir como tarde a las 10:05',q:'Museu Catedral de Mallorca, Plaça de la Seu, Palma'},
   {h:'10:30',fin:'11:45',t:'Catedral y Museo de Arte Sacro',lugar:'Entrada del Museo Catedral, Plaça de la Seu',nota:'Enseñar la reserva del correo en la puerta. Sin maletas ni bultos.',res:'catedral',q:'Museu Catedral de Mallorca, Plaça de la Seu, Palma'},
   {h:'11:45',fin:'12:45',t:'Palacio Real de la Almudaina',lugar:'Frente a la Catedral',nota:'8 € por persona en taquilla.',q:'Palau de l\'Almudaina, Palma'},
@@ -383,7 +383,7 @@ const LUGARES=[
  {c:'cafe',n:'Ca\'n Joan de s\'Aigo',z:'C/ Can Sanç 10',d:'Ensaimada con chocolate',hor:'8:00-21:00',es:'4,08',ll:[39.5710,2.6530]},
  {c:'cafe',n:'Ca\'n Joan de s\'Aigo (Sindicat)',z:'C/ Sindicat 74',d:'Más tranquilo en domingo',hor:'',es:'',ll:[39.5742,2.6572]},
  {c:'cafe',n:'Panadería S\'Estació',z:'C/ Sindicat 66',d:'Panadería con mesas arriba y terraza',hor:'Todos los días 7:00-21:00',es:'',ll:[39.5729,2.6560]},
- {c:'cafe',n:'Panadería S\'Estació (intermodal)',z:'C/ Eusebi Estada 13',d:'Desayuno de panadería',hor:'Lun-vie 7:00-19:00 · sáb 7:30-14:00 · dom cerrado',es:'',ll:[39.5768,2.6552]},
+ {c:'cafe',n:'Panadería S\'Estació (intermodal)',z:'C/ Eusebi Estada 13',d:'Ojo: el sábado 5 estaba cerrado; su horario de Google no es fiable',hor:'En Google: lun-vie 7:00-19:00 · sáb 7:30-14:00 · dom cerrado',es:'',ll:[39.5768,2.6552]},
  {c:'cafe',n:'Cafè Espanyol',z:'C/ Cabrit i Bassa 2',d:'Desayunos con tostada',hor:'',es:'4,70',ll:[39.5717,2.6372]},
  {c:'cafe',n:'Bar Tony',z:'Pl. Santa Eulàlia 4',d:'Llonguet de sobrasada o camaiot',hor:'Lun-vie 6:30-13:30, cerrado fin de semana',es:'4,67',ll:[39.5699,2.6530]},
  {c:'navidad',n:'Parc de Nadal',z:'Parc de la Mar',d:'60 puestos, pista de hielo y zona gastronómica',hor:'Vie, sáb y festivos 13:00-23:30',es:'',ll:[39.5663,2.6500]},
@@ -430,7 +430,7 @@ function guiaDia(i){const g=GUIA[i];if(!g)return '';
 const HOSTAL='Hostal Regina, Carrer de Sant Miquel 77, Palma';
 const RUTAS=[
  [],
- [{n:'Casco antiguo a pie',stops:[HOSTAL,'Forn Parc s\'Estació, Carrer d\'Eusebi Estada 13, Palma','Museu Catedral de Mallorca, Plaça de la Seu, Palma','Palau de l\'Almudaina, Palma','Celler Pagès, Carrer de Felip Bauzà, Palma','Sa Llotja, Palma','Plaça de Sant Francesc, Palma','Banys Àrabs, Palma','Parc de la Mar, Palma','Plaça Major, Palma','Parc de la Mar, Palma','Hard Rock Cafe Palma, Passeig Marítim']}],
+ [{n:'Casco antiguo a pie',stops:[HOSTAL,'Can Jaume Llonguets, Carrer d\'Antoni Marquès 17, Palma','Museu Catedral de Mallorca, Plaça de la Seu, Palma','Palau de l\'Almudaina, Palma','Celler Pagès, Carrer de Felip Bauzà, Palma','Sa Llotja, Palma','Plaça de Sant Francesc, Palma','Banys Àrabs, Palma','Parc de la Mar, Palma','Plaça Major, Palma','Parc de la Mar, Palma','Hard Rock Cafe Palma, Passeig Marítim']}],
  [{n:'De Cala Major a Bugambilia',stops:['Platja de Cala Major, Palma','Bugambilia Street, Carretera d\'Andratx 35, Palma']},
   {n:'Atardecer, merienda y vuelta al hostal',stops:['Parc de la Mar, Palma','Ca\'n Joan de s\'Aigo, Carrer de Can Sanç, Palma',HOSTAL]}],
  [{n:'Paseo por Sóller hasta Caliu',stops:['Plaça de la Constitució, Sóller','Església de Sant Bartomeu, Sóller','Mercat de Sóller','Caliu Parrilla Grill, Sóller']}],
@@ -457,7 +457,7 @@ function rutasDia(i){const rs=RUTAS[i]||[];if(!rs.length)return '';
 /* ---------- Plan B si llueve ---------- */
 const PLANB=[
  ['Mani está junto a la Plaza de España: a dos pasos del hostal, sin paraguas.','Si apetece algo sentados: Bar Micar (tortilla y bocadillos, abre hasta las 23:00).'],
- ['De la cafetería de la estación a la Catedral son 20 minutos a pie: con lluvia, taxi. La Catedral y la Almudaina son interiores y la comida en Celler Pagès también.','Sa Llotja, el atardecer y el Parc de Nadal se ven mal con lluvia: alargad el café en la Plaça de Sant Francesc o id a Ca\'n Joan de s\'Aigo (abre hasta las 21:00).','Los Banys Àrabs son pequeños y se ven en un cuarto de hora; la Plaza Mayor tiene soportales para el mercadillo.','Al Hard Rock, en taxi o Uber en lugar de andando.'],
+ ['De Can Jaume a la Catedral son 20 minutos a pie: con lluvia, taxi. La Catedral y la Almudaina son interiores y la comida en Celler Pagès también.','Sa Llotja, el atardecer y el Parc de Nadal se ven mal con lluvia: alargad el café en la Plaça de Sant Francesc o id a Ca\'n Joan de s\'Aigo (abre hasta las 21:00).','Los Banys Àrabs son pequeños y se ven en un cuarto de hora; la Plaza Mayor tiene soportales para el mercadillo.','Al Hard Rock, en taxi o Uber en lugar de andando.'],
  ['Bellver tiene patio y salas interiores, pero la subida y las vistas piden buen tiempo. Con lluvia, retrasad el castillo y empezad por Cala Major en taxi o salid directamente hacia Bugambilia.','El paseo de Cala Major a Bugambilia (26 minutos), en taxi.','La merienda en Ca\'n Joan de s\'Aigo puede adelantarse: abre de 8:00 a 21:00.'],
  ['En Caliu el patio es solo si no llueve: llamad el domingo o el mismo lunes (602 72 60 31) para que os pasen dentro con la misma reserva.','En Sóller, la iglesia de Sant Bartomeu y el mercado son plan de lluvia; el tranvía también.','El bus 204 funciona igual: 17:35 desde Sóller Centro.'],
  ['Cafetería Correos y los soportales de la Plaza Mayor son plan de lluvia.','Las maletas, en la consigna del hostal o en la taquilla de Stow Your Bags; al aeropuerto, en taxi o Uber desde la puerta.']
