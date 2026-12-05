@@ -320,7 +320,7 @@ const DIAS=[
   {h:'17:30',t:'Café en Plaça de Sant Francesc',lugar:'Casco antiguo',q:'Plaça de Sant Francesc, Palma'},
   {h:'18:00',fin:'19:30',t:'Born, Plaza Mayor y mercadillo',lugar:'Fira de Nadal en la Plaça Major',q:'Plaça Major, Palma'},
   {h:'20:30',t:'Paseo al Hard Rock',lugar:'1,8 km · 23 min por la Catedral y el Parc de la Mar',nota:'Taxi o Uber solo si llueve.',q:'Hard Rock Cafe Palma, Passeig Marítim'},
-  {h:'21:30',t:'Cena en el Hard Rock Café',lugar:'Paseo Marítimo',nota:'Hamburguesas, costillas y sándwiches. Plan B: repetir en Mani (abre todos los días desde las 17:00) o Il Porticato (pizza y pasta caseras, junto a Sant Francesc).',res:'hardrock',q:'Hard Rock Cafe Palma, Passeig Marítim'}]},
+  {h:'21:30',t:'Cena en el Hard Rock Café',lugar:'Paseo Marítimo',nota:'Hamburguesas, costillas y sándwiches. Plan B: repetir en Mani (hoy de 16:00 a 24:00) o Il Porticato (pizza y pasta caseras, junto a Sant Francesc; hoy hasta las 23:00).',res:'hardrock',q:'Hard Rock Cafe Palma, Passeig Marítim'}]},
  {id:'2026-12-06',c:'Dom',n:6,tit:'Día del cumpleaños',sub:'A gusto del cumpleañero. Hoy no hay cena.',items:[
   {h:'8:30',t:'Desayuno en Panadería S\'Estació',lugar:'C/ Sindicat 66 · abre todos los días de 7:00 a 21:00',nota:'La de la estación intermodal cierra los domingos: hoy, la de la calle Sindicat.',q:'Panadería S\'Estació, Carrer del Sindicat 66, Palma'},
   {h:'9:30',t:'Castillo de Bellver',lugar:'En taxi · gratis en domingo',nota:'Vistas de toda la bahía.',q:'Castell de Bellver, Palma',modo:'driving'},
@@ -338,12 +338,12 @@ const DIAS=[
   {h:'14:30',t:'Comida en Caliu Parrilla Grill',lugar:'C/ de sa Romaguera 29, Sóller',nota:'Reservado a las 14:30. El patio es solo si no llueve: llamar el domingo para preguntar si está cubierto o si pasan dentro. Avisar de quien no come verdura.',res:'caliu',q:'Caliu Parrilla Grill, Sóller'},
   {h:'16:00',t:'Port de Sóller',lugar:'En tranvía o bus',tags:['opcional'],q:'Port de Sóller',modo:'transit'},
   {h:'17:35',t:'Bus de vuelta a Palma',lugar:'Sale de Sóller Centro a las 17:35 · llega a Palma a las 18:15',nota:'Opciones (salida de Sóller Centro → llegada a Palma): 16:05 → 16:45 · 16:35 → 17:15 · 17:05 → 17:45 · 17:35 → 18:15 (la que propongo) · 18:05 → 18:45 · 18:35 → 19:15. Desde el Port de Sóller salen a las :00 y :30. El último de la noche sale de Sóller a las 23:35. Horario oficial de invierno de TIB, de lunes a domingo.',modo:'transit',q:'Estació Intermodal, Palma'},
-  {h:'21:30',t:'Cena de despedida en Celler Sa Premsa',lugar:'Pl. Bisbe Berenguer de Palou 8',nota:'Cocina mallorquina desde 1958. Plan B: Mani (la pizzería del viernes), Il Porticato, Casa Julio o Can Frasquet.',res:'sapremsa',q:'Celler Sa Premsa, Palma'}]},
+  {h:'21:30',t:'Cena de despedida en Celler Sa Premsa',lugar:'Pl. Bisbe Berenguer de Palou 8',nota:'Cocina mallorquina desde 1958. Plan B: Mani (la pizzería del viernes, abre a las 16:00), Casa Julio (lunes hasta las 23:00) o Can Frasquet. Il Porticato cierra los lunes.',res:'sapremsa',q:'Celler Sa Premsa, Palma'}]},
  {id:'2026-12-08',c:'Mar',n:8,tit:'Último día (festivo)',sub:'Check-out a las 11:00, vuelo a las 19:15',items:[
   {h:'9:00',t:'Desayuno en Cafetería Correos',lugar:'Zona de Cort · 900 m del hostal',nota:'Cierra sábados y domingos; confirmar que abre el festivo. Plan B: Panadería S\'Estació de la calle Sindicat 66 (abre todos los días).',q:'Cafetería Correos, Palma'},
   {h:'10:30',t:'Check-out y maletas',lugar:'Consigna del hostal o taquilla Stow Your Bags',nota:'Antes de las 11:00.',res:'maletas',q:'Hostal Regina, Carrer de Sant Miquel 77, Palma'},
   {h:'11:00',t:'Paseo tranquilo por la Plaza Mayor',lugar:'Último vistazo a los mercadillos',q:'Plaça Major, Palma'},
-  {h:'14:00',t:'Comida cerca del hostal',lugar:'Por decidir',nota:'Ideas: Il Porticato (pizza y pasta), Rosamunda (pasta fresca, solo comidas y con reserva), Can Jaume Llonguets, Bar Micar o Raimundo. Confirmar que abren por festivo. Mani abre a las 17:00, no sirve para comer.',tags:['pendiente']},
+  {h:'14:00',t:'Comida cerca del hostal',lugar:'Por decidir',nota:'Abren el festivo según Google: Casa Julio (13:00-17:00), Raimundo Burger (13:00-15:30), Rosamunda (pasta fresca, 13:00-16:00, reservar) y Can Jaume Llonguets. Il Porticato cierra el martes y Mani abre a las 16:00.',tags:['pendiente']},
   {h:'16:15',t:'Taxi al aeropuerto',lugar:'Recoger maletas y taxi (o Uber) en la puerta del hostal o en la Plaza de España',nota:'Salís pronto para ir sin agobios: el vuelo es a las 19:15 y solo lleváis equipaje de cabina.',q:'Aeropuerto de Palma de Mallorca',modo:'driving'},
   {h:'19:15',t:'Vuelo de vuelta (Air Europa)',lugar:'Parking AENA P2 a la llegada',tags:['fijo']}]}
 ];
@@ -363,9 +363,9 @@ const RESERVAS_BASE=[
 ];
 
 const LUGARES=[
- {c:'comer',n:'Mani',z:'C/ 31 de Desembre 1 · junto a la Plaza de España',d:'Pizzería italiana. Cenamos aquí el viernes y nos encantó',hor:'Todos los días desde las 17:00',es:'4,7',ll:[39.5768,2.6532]},
- {c:'comer',n:'Il Porticato',z:'C/ Ramon Llull 8 · junto a Sant Francesc',d:'Pizza de masa fina, pasta casera y tiramisú; familiar. Reservar',hor:'Comprobar horario · 971 71 87 49',es:'4,6',ll:[39.5705,2.6538]},
- {c:'comer',n:'Rosamunda',z:'C/ Arxiduc Lluís Salvador 35',d:'Pasta fresca y pizza italianas; muy pequeño, reservar',hor:'Mar-sáb 13:00-16:00 · 623 13 36 66',es:'4,8',ll:[39.5800,2.6560]},
+ {c:'comer',n:'Mani',z:'C/ 31 de Desembre 1 · cerca de la Plaza de España',d:'Pizzería italiana. Cenamos aquí el viernes y nos encantó',hor:'Todos los días 16:00-24:00',es:'4,7',ll:[39.5780,2.6522]},
+ {c:'comer',n:'Il Porticato',z:'C/ Ramon Llull 8 · junto a Sant Francesc',d:'Pizza de masa fina, pasta casera y tiramisú; familiar. Reservar',hor:'Mié-sáb 12:30-15:30 y 19:30-23:00 · dom solo comida · cierra lun y mar',es:'4,6',ll:[39.5683,2.6532]},
+ {c:'comer',n:'Rosamunda',z:'C/ Arxiduc Lluís Salvador 35',d:'Pasta fresca y pizza italianas; muy pequeño, reservar',hor:'Mar-vie 13:00-16:00 (abre el martes 8) · 623 13 36 66',es:'4,8',ll:[39.5800,2.6560]},
  {c:'comer',n:'Can Joan Frau',z:'Mercat de Santa Catalina',d:'Variat, llonguets y bocata de albóndigas',hor:'Lun-sáb hasta 15:00',es:'4,64',ll:[39.5732,2.6363]},
  {c:'comer',n:'Can Jaume Llonguets',z:'Cerca del hostal',d:'Llonguets de sobrasada con higo, jamón, tortilla',hor:'Lun-vie 7-21 · sáb hasta 14',es:'4,59',ll:[39.5778,2.6522]},
  {c:'comer',n:'Bar Micar',z:'C/ Sant Joaquim 14',d:'Tortilla, variados y bocadillos',hor:'Lun-sáb 7:00-23:00',es:'4,49',ll:[39.5800,2.6545]},
@@ -373,7 +373,7 @@ const LUGARES=[
  {c:'comer',n:'Raimundo Burger',z:'Pl. Raimundo Clar 14',d:'Hamburguesas; abre festivos',hor:'13:00-15:30 y 19:30-23:00',es:'4,61',ll:[39.5808,2.6445]},
  {c:'comer',n:'Merendero Minyones',z:'C/ Minyones 4',d:'Llonguets y bocadillos',hor:'Lun-sáb desde las 9:00, cerrado domingo',es:'4,80',ll:[39.5724,2.6512]},
  {c:'comer',n:'Bar Plata',z:'C/ Argenteria 1',d:'Llonguets clásicos',hor:'Lun-vie 7:15-15:00, cerrado fin de semana',es:'4,75',ll:[39.5703,2.6536]},
- {c:'comer',n:'Casa Julio',z:'C/ Previsió 4',d:'Casera mallorquina; hay colas',hor:'Lun 13:00-23:00',es:'',ll:[39.5714,2.6476]},
+ {c:'comer',n:'Casa Julio',z:'C/ Previsió 4',d:'Casera mallorquina; hay colas',hor:'Lun 13:00-23:00 · mar 8: 13:00-17:00',es:'',ll:[39.5714,2.6476]},
  {c:'comer',n:'Can Frasquet',z:'C/ Orfila 4',d:'Croquetas, solomillo, ibéricos',hor:'Todos los días 11:30-23:30',es:'4,52',ll:[39.5716,2.6517]},
  {c:'comer',n:'Bodega La Rambla',z:'Via Roma 6',d:'Variat y vermut',hor:'Jue-lun 10-15:30 y 19-22:30',es:'4,36',ll:[39.5737,2.6489]},
  {c:'comer',n:'Bar Café Sa Picada',z:'Sóller',d:'Hamburguesas caseras',hor:'Lunes desde las 11:00',es:'4,77',ll:[39.7680,2.7140]},
