@@ -308,7 +308,7 @@ const DIAS=[
   {h:'19:00',t:'Vuelo de ida (Air Europa)',lugar:'Llegada a Palma a las 20:20',nota:'Solo equipaje de cabina. Coche en el parking AENA P2.',tags:['fijo']},
   {h:'20:30',t:'Del aeropuerto al hostal',lugar:'Taxi, Uber o bus',nota:'Sin coche de alquiler.',q:'Hostal Regina, Carrer de Sant Miquel 77, Palma',modo:'driving'},
   {h:'21:15',t:'Check-in Hostal Regina',lugar:'C/ Sant Miquel 77 (junto a Plaza de España)',nota:'Self check-in, sin recepción. Tener a mano el código de acceso.',res:'codigo'},
-  {h:'22:00',t:'Cena en Taco Bell',lugar:'Plaza de España 4',nota:'Sin reserva; el viernes abre hasta la 1:00. Plan B: Bar Micar, Guarango o Raimundo.',q:'Taco Bell Plaza de España, Palma'}]},
+  {h:'22:00',t:'Cena en Mani',lugar:'C/ 31 de Desembre 1 · junto a la Plaza de España',nota:'Pizzería italiana. Al final cenamos aquí en vez de en Taco Bell, y nos encantó.',q:'Mani Pizza Cucina, Carrer del 31 de Desembre 1, Palma'}]},
  {id:'2026-12-05',c:'Sáb',n:5,tit:'Catedral y casco antiguo',sub:'Horas fijas: 10:30, 13:00 y 21:30. El resto, flexible.',items:[
   {h:'9:30',t:'Desayuno en Es Berenar',lugar:'C/ Francesc de Borja Moll 6 · a 130 m del hostal',nota:'Tostadas, sándwiches y café. Comprobar horario del sábado.',q:'Es Berenar, Carrer de Francesc de Borja Moll 6, Palma'},
   {h:'10:00',t:'Paseo a la Catedral',lugar:'1,2 km · unos 16 min',q:'Museu Catedral de Mallorca, Plaça de la Seu, Palma'},
@@ -320,7 +320,7 @@ const DIAS=[
   {h:'17:30',t:'Café en Plaça de Sant Francesc',lugar:'Casco antiguo',q:'Plaça de Sant Francesc, Palma'},
   {h:'18:00',fin:'19:30',t:'Born, Plaza Mayor y mercadillo',lugar:'Fira de Nadal en la Plaça Major',q:'Plaça Major, Palma'},
   {h:'20:30',t:'Paseo al Hard Rock',lugar:'1,8 km · 23 min por la Catedral y el Parc de la Mar',nota:'Taxi o Uber solo si llueve.',q:'Hard Rock Cafe Palma, Passeig Marítim'},
-  {h:'21:30',t:'Cena en el Hard Rock Café',lugar:'Paseo Marítimo',nota:'Hamburguesas, costillas y sándwiches.',res:'hardrock',q:'Hard Rock Cafe Palma, Passeig Marítim'}]},
+  {h:'21:30',t:'Cena en el Hard Rock Café',lugar:'Paseo Marítimo',nota:'Hamburguesas, costillas y sándwiches. Plan B: repetir en Mani (abre todos los días desde las 17:00) o Il Porticato (pizza y pasta caseras, junto a Sant Francesc).',res:'hardrock',q:'Hard Rock Cafe Palma, Passeig Marítim'}]},
  {id:'2026-12-06',c:'Dom',n:6,tit:'Día del cumpleaños',sub:'A gusto del cumpleañero. Hoy no hay cena.',items:[
   {h:'8:30',t:'Desayuno en Panadería S\'Estació',lugar:'Junto a la estación intermodal',q:'Panadería S\'Estació, Palma'},
   {h:'9:30',t:'Castillo de Bellver',lugar:'En taxi · gratis en domingo',nota:'Vistas de toda la bahía.',q:'Castell de Bellver, Palma',modo:'driving'},
@@ -338,12 +338,12 @@ const DIAS=[
   {h:'14:30',t:'Comida en Caliu Parrilla Grill',lugar:'C/ de sa Romaguera 29, Sóller',nota:'Reservado a las 14:30. El patio es solo si no llueve: llamar el domingo para preguntar si está cubierto o si pasan dentro. Avisar de quien no come verdura.',res:'caliu',q:'Caliu Parrilla Grill, Sóller'},
   {h:'16:00',t:'Port de Sóller',lugar:'En tranvía o bus',tags:['opcional'],q:'Port de Sóller',modo:'transit'},
   {h:'17:35',t:'Bus de vuelta a Palma',lugar:'Sale de Sóller Centro a las 17:35 · llega a Palma a las 18:15',nota:'Opciones (salida de Sóller Centro → llegada a Palma): 16:05 → 16:45 · 16:35 → 17:15 · 17:05 → 17:45 · 17:35 → 18:15 (la que propongo) · 18:05 → 18:45 · 18:35 → 19:15. Desde el Port de Sóller salen a las :00 y :30. El último de la noche sale de Sóller a las 23:35. Horario oficial de invierno de TIB, de lunes a domingo.',modo:'transit',q:'Estació Intermodal, Palma'},
-  {h:'21:30',t:'Cena de despedida en Celler Sa Premsa',lugar:'Pl. Bisbe Berenguer de Palou 8',nota:'Cocina mallorquina desde 1958. Plan B: Casa Julio o Can Frasquet.',res:'sapremsa',q:'Celler Sa Premsa, Palma'}]},
+  {h:'21:30',t:'Cena de despedida en Celler Sa Premsa',lugar:'Pl. Bisbe Berenguer de Palou 8',nota:'Cocina mallorquina desde 1958. Plan B: Mani (la pizzería del viernes), Il Porticato, Casa Julio o Can Frasquet.',res:'sapremsa',q:'Celler Sa Premsa, Palma'}]},
  {id:'2026-12-08',c:'Mar',n:8,tit:'Último día (festivo)',sub:'Check-out a las 11:00, vuelo a las 19:15',items:[
   {h:'9:00',t:'Desayuno en Cafetería Correos',lugar:'Zona de Cort · 900 m del hostal',nota:'Confirmar que abre por festivo. Plan B: Es Berenar.',q:'Cafetería Correos, Palma'},
   {h:'10:30',t:'Check-out y maletas',lugar:'Consigna del hostal o taquilla Stow Your Bags',nota:'Antes de las 11:00.',res:'maletas',q:'Hostal Regina, Carrer de Sant Miquel 77, Palma'},
   {h:'11:00',t:'Paseo tranquilo por la Plaza Mayor',lugar:'Último vistazo a los mercadillos',q:'Plaça Major, Palma'},
-  {h:'14:00',t:'Comida cerca del hostal',lugar:'Por decidir',nota:'Ideas: Can Jaume Llonguets, Bar Micar o Raimundo (confirmar festivo).',tags:['pendiente']},
+  {h:'14:00',t:'Comida cerca del hostal',lugar:'Por decidir',nota:'Ideas: Il Porticato (pizza y pasta), Rosamunda (pasta fresca, solo comidas y con reserva), Can Jaume Llonguets, Bar Micar o Raimundo. Confirmar que abren por festivo. Mani abre a las 17:00, no sirve para comer.',tags:['pendiente']},
   {h:'16:15',t:'Taxi al aeropuerto',lugar:'Recoger maletas y taxi (o Uber) en la puerta del hostal o en la Plaza de España',nota:'Salís pronto para ir sin agobios: el vuelo es a las 19:15 y solo lleváis equipaje de cabina.',q:'Aeropuerto de Palma de Mallorca',modo:'driving'},
   {h:'19:15',t:'Vuelo de vuelta (Air Europa)',lugar:'Parking AENA P2 a la llegada',tags:['fijo']}]}
 ];
@@ -363,6 +363,9 @@ const RESERVAS_BASE=[
 ];
 
 const LUGARES=[
+ {c:'comer',n:'Mani',z:'C/ 31 de Desembre 1 · junto a la Plaza de España',d:'Pizzería italiana. Cenamos aquí el viernes y nos encantó',hor:'Todos los días desde las 17:00',es:'4,7',ll:[39.5768,2.6532]},
+ {c:'comer',n:'Il Porticato',z:'C/ Ramon Llull 8 · junto a Sant Francesc',d:'Pizza de masa fina, pasta casera y tiramisú; familiar. Reservar',hor:'Comprobar horario · 971 71 87 49',es:'4,6',ll:[39.5705,2.6538]},
+ {c:'comer',n:'Rosamunda',z:'C/ Arxiduc Lluís Salvador 35',d:'Pasta fresca y pizza italianas; muy pequeño, reservar',hor:'Mar-sáb 13:00-16:00 · 623 13 36 66',es:'4,8',ll:[39.5800,2.6560]},
  {c:'comer',n:'Can Joan Frau',z:'Mercat de Santa Catalina',d:'Variat, llonguets y bocata de albóndigas',hor:'Lun-sáb hasta 15:00',es:'4,64',ll:[39.5732,2.6363]},
  {c:'comer',n:'Can Jaume Llonguets',z:'Cerca del hostal',d:'Llonguets de sobrasada con higo, jamón, tortilla',hor:'Lun-vie 7-21 · sáb hasta 14',es:'4,59',ll:[39.5778,2.6522]},
  {c:'comer',n:'Bar Micar',z:'C/ Sant Joaquim 14',d:'Tortilla, variados y bocadillos',hor:'Lun-sáb 7:00-23:00',es:'4,49',ll:[39.5800,2.6545]},
@@ -401,7 +404,7 @@ const MALETA=['DNI de los tres','Tarjetas de embarque en el móvil','Cargador y 
 const FOTO=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900';
 const GUIA=[
  {intro:'El primer día es casi un trámite, pero de los que saben bien. Aterrizamos a las 20:20 y en media hora estamos en la Plaza de España, el gran cruce de caminos de Palma, donde empieza la calle peatonal de nuestro hostal. Dejamos las mochilas y cena sencilla a dos pasos de la cama.',
-  claves:['Pedir el código del hostal antes de volar: no tiene recepción.','Del aeropuerto al centro, media hora en taxi o bus.','Si apetece algo más de aquí que Taco Bell: Bar Micar, o Bocalto en la Plaza de Weyler, abierto hasta medianoche.','A dormir pronto, que mañana toca el plato fuerte.'],
+  claves:['Pedir el código del hostal antes de volar: no tiene recepción.','Del aeropuerto al centro, media hora en taxi o bus.','La cena acabó en Mani, la pizzería de la calle 31 de Desembre, junto a la Plaza de España: un acierto para repetir.','A dormir pronto, que mañana toca el plato fuerte.'],
   fotos:[['Paseo del Borne - Palma de Mallorca 02.jpg','El Born con las luces de Navidad, a diez minutos del hostal','Javier Pérez Montes, CC BY-SA 4.0']]},
  {intro:'Hoy es el día de la postal: todo el centro histórico a pie y con calma. Solo hay dos horas marcadas en rojo, la Catedral a las 10:30 y la comida a las 13:00. La Seu se levanta sobre la muralla mirando al mar, y dentro esperan el rosetón gótico, el baldaquino de Gaudí y la capilla de Miquel Barceló.',
   claves:['Enseñar la reserva del correo en la puerta del Museo, en la Plaça de la Seu. Sin mochilas grandes: no hay taquillas.','La Almudaina está pared con pared con la Catedral: 8 € en taquilla y terrazas con vistas al puerto.','Celler Pagès es pequeño y se llena: cocina mallorquina de toda la vida desde 1956.','Al caer la tarde, el Born y la Plaza Mayor se llenan de luces y puestos navideños.','Al Hard Rock, andando por el paseo marítimo con la Catedral iluminada a la espalda.'],
@@ -451,7 +454,7 @@ function rutasDia(i){const rs=RUTAS[i]||[];if(!rs.length)return '';
 
 /* ---------- Plan B si llueve ---------- */
 const PLANB=[
- ['La cena en Taco Bell está en la misma Plaza de España: a dos pasos del hostal, sin paraguas.','Si apetece algo sentados: Bar Micar (tortilla y bocadillos, abre hasta las 23:00).'],
+ ['Mani está junto a la Plaza de España: a dos pasos del hostal, sin paraguas.','Si apetece algo sentados: Bar Micar (tortilla y bocadillos, abre hasta las 23:00).'],
  ['De Es Berenar a la Catedral son 16 minutos a pie: con lluvia, taxi. La Catedral y la Almudaina son interiores y la comida en Celler Pagès también.','Sa Llotja y el Parc de la Mar se ven mal con lluvia: cambiad ese rato por un café en la Plaça de Sant Francesc o en Ca\'n Joan de s\'Aigo (abre hasta las 21:00).','Los Banys Àrabs son pequeños y se ven en un cuarto de hora; la Plaza Mayor tiene soportales para el mercadillo.','Al Hard Rock, en taxi o Uber en lugar de andando.'],
  ['Bellver tiene patio y salas interiores, pero la subida y las vistas piden buen tiempo. Con lluvia, retrasad el castillo y empezad por Cala Major en taxi o salid directamente hacia Bugambilia.','El paseo de Cala Major a Bugambilia (26 minutos), en taxi.','La merienda en Ca\'n Joan de s\'Aigo puede adelantarse: abre de 8:00 a 21:00.'],
  ['En Caliu el patio es solo si no llueve: llamad el domingo o el mismo lunes (602 72 60 31) para que os pasen dentro con la misma reserva.','En Sóller, la iglesia de Sant Bartomeu y el mercado son plan de lluvia; el tranvía también.','El bus 204 funciona igual: 17:35 desde Sóller Centro.'],
